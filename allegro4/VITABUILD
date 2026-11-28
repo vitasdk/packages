@@ -1,0 +1,24 @@
+pkgname=allegro4
+pkgver=4.4.4.vita1
+pkgrel=1
+pkgdesc="Allegro 4 game programming library for PlayStation Vita"
+arch=('vita')
+url="https://github.com/withLogic/allegro4-vita"
+license=('Giftware')
+depends=('libvita2d')
+options=('staticlibs')
+_archive="${pkgname}-${pkgver}"
+source=("${url}/releases/download/v4.4.4-vita.1/${_archive}.tar.gz")
+sha256sums=('c91172963d34958695192d0b6125ef71935c580665552b7ab13bfed9b2d4a5ac')
+
+build() {
+  cmake -S "$srcdir/$_archive" -B "$srcdir/build" \
+    -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake" \
+    -DCMAKE_INSTALL_PREFIX="$prefix" \
+    -DCMAKE_BUILD_TYPE=Release
+  cmake --build "$srcdir/build" --parallel
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}
