@@ -1,20 +1,14 @@
 pkgname=libbaremetal
-pkgver=0.0.0.r73.g656a537
-pkgrel=2
+pkgver=0.0.0.r175.ge883fc4
+pkgrel=1
 url="https://github.com/xerpi/vita-libbaremetal.git"
-source=("git+https://github.com/xerpi/vita-libbaremetal.git#commit=656a53761f019acbb5046034e82f4038cadafced"
-        "stdint-includes.diff")
+source=("git+https://github.com/xerpi/vita-libbaremetal.git#commit=e883fc40d1f8b56e2c29bca7285b076702690fce")
 _follow=HEAD
-sha256sums=('SKIP'
-            'f6e44afb41da03b4d1a27ab756b42c307992b4cffee9b6566288fdeaf20dd279')
+sha256sums=('SKIP')
 
-# Downstream until it is upstreamed: four public headers declare uint32_t APIs
-# without including anything at all. They built because newlib's stdio.h
-# pulled in sys/types.h before 4.6. Only uart.h appears in the build log,
-# because the compiler stops there; the other three fail right after it.
 prepare() {
-  cd vita-libbaremetal
-  patch -p1 < ../stdint-includes.diff
+  cd vita-libbaremetal/libbaremetal
+  git submodule update --init --depth 1
 }
 
 build() {
