@@ -1,9 +1,9 @@
 pkgname=expat
-pkgver=2.10.0
+pkgver=2.11.0
 pkgrel=1
 url="https://libexpat.github.io/"
-source=("https://github.com/libexpat/libexpat/releases/download/R_2_10_0/$pkgname-$pkgver.tar.xz")
-sha256sums=('c624ba2998fc65df1163a49641ff3f9ab73138b11641d92c86bee0fb01b1bc7f')
+source=("https://github.com/libexpat/libexpat/releases/download/R_2_11_0/$pkgname-$pkgver.tar.xz")
+sha256sums=('61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa')
 
 build() {
   cd $pkgname-$pkgver
