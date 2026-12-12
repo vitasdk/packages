@@ -1,18 +1,18 @@
 pkgname=luajit
 pkgver=2.1.0
 pkgrel=2
-gitrev=c329ddd10691c1875f26087ba23c2ae278515e24
+gitrev=b7d6d61f146e4fec38c0769456892624a2aa1155
 url="https://luajit.org"
-source=("https://github.com/SonicMastr/LuaJIT-Vita/archive/${gitrev}.tar.gz")
+source=("https://github.com/HarommelRabbid/LuaJIT/archive/${gitrev}.tar.gz")
 sha256sums=( SKIP )
 depends=('taihen' 'vita-rss-libdl')
 
 build() {
-  cd LuaJIT-Vita-${gitrev}
+  cd LuaJIT-${gitrev}
   make -j$(nproc) HOST_CC='gcc -m32 -fshort-enums' CROSS='arm-vita-eabi-' TARGET_SYS='PSP2' TARGET_FLAGS='-marm -fno-optimize-sibling-calls'
 }
 
 package () {
-  cd LuaJIT-Vita-${gitrev}
+  cd LuaJIT-${gitrev}
   make PREFIX=$prefix DESTDIR=$pkgdir install
 }
