@@ -1,7 +1,7 @@
 pkgname=luajit
-pkgver=2.1.0
-pkgrel=2
-gitrev=b7d6d61f146e4fec38c0769456892624a2aa1155
+pkgver=2.1.1797119367
+pkgrel=1
+gitrev=d9349251c9379f026e5b0d86528af227458116c2
 url="https://luajit.org"
 source=("https://github.com/HarommelRabbid/LuaJIT/archive/${gitrev}.tar.gz")
 sha256sums=( SKIP )
