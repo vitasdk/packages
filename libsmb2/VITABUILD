@@ -1,9 +1,9 @@
 pkgname=libsmb2
-pkgver=6.3.2
+pkgver=7.0.0
 pkgrel=1
 url="https://github.com/sahlberg/libsmb2"
 source=("https://github.com/sahlberg/libsmb2/archive/refs/tags/$pkgname-$pkgver.tar.gz")
-sha256sums=('a9e59c2e0bf5fe1232142e2ae3a00697046a0201ce85ae5f80af714cc85dc66a')
+sha256sums=('494c238c7b067781d5ceaa89bb588add88d3e6ad3733fb1f65d296ac23fc5590')
 
 build() {
   cd $pkgname-$pkgname-$pkgver
