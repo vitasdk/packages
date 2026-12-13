@@ -7,12 +7,12 @@
 
 pkgname=flatbuffers
 # https://github.com/google/flatbuffers/blob/master/CHANGELOG.md
-pkgver=25.12.19
+pkgver=26.12.11
 pkgrel=1
 pkgdesc='An efficient cross platform serialization library for C++, with support for Java, C# and Go'
 url='https://flatbuffers.dev/'
 source=("https://github.com/google/$pkgname/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('f81c3162b1046fe8b84b9a0dbdd383e24fdbcf88583b9cb6028f90d04d90696a')
+sha256sums=('e08a67d118193cde575ad720f8c153984cfa2309971343cf7196612e689cb301')
 
 prepare() {
   cd $pkgname-$pkgver
