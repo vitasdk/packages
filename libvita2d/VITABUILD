@@ -1,5 +1,5 @@
 pkgname=libvita2d
-pkgver=0.0.0.r188.g7b59ed1
+pkgver=0.0.0.r190.g7b59ed1
 pkgrel=1
 url="https://github.com/xerpi/libvita2d"
 source=("git+https://github.com/xerpi/libvita2d.git#commit=cc644d02466f897cb5fdce215132e338a67b6f9c")
