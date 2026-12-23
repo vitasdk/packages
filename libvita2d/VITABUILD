@@ -1,8 +1,8 @@
 pkgname=libvita2d
-pkgver=0.0.0.r188.ga8f15ab
+pkgver=0.0.0.r188.g7b59ed1
 pkgrel=1
 url="https://github.com/xerpi/libvita2d"
-source=("git+https://github.com/xerpi/libvita2d.git#commit=a8f15ab09d5233f0a4e4ad0e8f6ade0da888cbed")
+source=("git+https://github.com/xerpi/libvita2d.git#commit=cc644d02466f897cb5fdce215132e338a67b6f9c")
 _follow=HEAD
 sha256sums=('SKIP')
 depends=('zlib' 'libpng' 'libjpeg-turbo' 'freetype')
