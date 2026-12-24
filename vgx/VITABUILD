@@ -1,0 +1,25 @@
+pkgname=vgx
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Vita GX: a native graphics library on GXM, with 2D, maths and a start-up splash"
+arch=('vita')
+url="https://github.com/Code-Grub/VitaGX"
+license=('Zlib')
+source=("https://github.com/Code-Grub/VitaGX/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('fc32bc802f54177b466c3af57fc773e52ed5ab94fe83195bdf8407d7529f09cd')
+
+build() {
+  cd VitaGX-$pkgver
+  mkdir build && cd build
+  cmake .. -DCMAKE_TOOLCHAIN_FILE=$VITASDK/share/vita.toolchain.cmake -DCMAKE_INSTALL_PREFIX=$prefix \
+    -DCMAKE_BUILD_TYPE=Release -DVGX_BUILD_EXAMPLES=OFF
+  make -j$(nproc)
+}
+
+package () {
+  cd VitaGX-$pkgver
+  (cd build && make DESTDIR=$pkgdir install)
+  # vgx2d's built-in font is Spleen (BSD 2-Clause): its notice is in CREDITS.md.
+  install -Dm644 LICENSE $pkgdir/$prefix/share/licenses/$pkgname/LICENSE
+  install -Dm644 CREDITS.md $pkgdir/$prefix/share/licenses/$pkgname/CREDITS.md
+}
