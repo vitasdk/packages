@@ -1,8 +1,5 @@
-# SPDX-License-Identifier: MIT
-# VitaSDK vdpm package recipe for VitaGXM
-# Submit to https://github.com/vitasdk/packages or build locally with `vita-makepkg`.
 pkgname=vitagxm
-pkgver=1.5.0
+pkgver=1.5.1
 pkgrel=1
 pkgdesc="Clean-room MIT-licensed native SceGxm 3D graphics library for PlayStation Vita"
 arch=('vita')
@@ -10,7 +7,7 @@ url="https://github.com/hypnomalice/VitaGXM"
 license=('MIT')
 options=('staticlibs')
 source=("https://github.com/hypnomalice/VitaGXM/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('2db1981341ee76300b5d150a64e14e04233fe6a267992eb1db647f49b2c61656')
+sha256sums=('b6a7ac15522912fb62ec9ed36f8679116ed39f92f4c58ca5a9388f524f87436d')
 
 build() {
   cd "VitaGXM-${pkgver}"
