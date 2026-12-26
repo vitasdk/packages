@@ -1,19 +1,24 @@
 pkgname=libmikmod
-pkgver=3.3.16
+pkgver=3.3.18
 pkgrel=1
-url="https://mikmod.sourceforge.net/"
-source=("git+https://github.com/sezero/mikmod.git#commit=a5f5058c18a84fabf46805b5b92578933a4dbc04")
+url="https://mikmod.sourceforge.net"
+source=("git+https://github.com/sezero/mikmod.git#tag=libmikmod-$pkgver")
 sha256sums=('SKIP')
 
 build() {
-  cd mikmod/libmikmod/
-  mkdir build
-  cd build
-  cmake -DCMAKE_TOOLCHAIN_FILE=${VITASDK}/share/vita.toolchain.cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$prefix -DENABLE_SHARED=OFF -DENABLE_DOC=OFF ..
-  make -j$(nproc)
+  local cmake_options=(
+    -S mikmod/libmikmod
+    -B build
+    -D CMAKE_BUILD_TYPE=Release
+    -D CMAKE_INSTALL_PREFIX=$prefix
+    -D CMAKE_TOOLCHAIN_FILE=${VITASDK}/share/vita.toolchain.cmake
+    -D ENABLE_DOC=OFF
+    -D ENABLE_SHARED=OFF
+  )
+  cmake "${cmake_options[@]}"
+  cmake --build build
 }
 
-package () {
-  cd mikmod/libmikmod/build
-  make DESTDIR=$pkgdir install
+package() {
+  DESTDIR="$pkgdir" cmake --install build
 }
