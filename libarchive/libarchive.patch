@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 7ff01a2b..dce49189 100644
+index ebf07121..ee48d5ab 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -406,12 +406,12 @@ ENDMACRO (DISCOVER_TESTS __list_sources)
+@@ -420,12 +420,12 @@ ENDMACRO (DISCOVER_TESTS __list_sources)
  # Generate installation rules for man pages.
  #
  MACRO (INSTALL_MAN __mans)
@@ -18,7 +18,7 @@ index 7ff01a2b..dce49189 100644
  #
  # Find out what macro is needed to use libraries on Windows.
 diff --git a/libarchive/archive_write_set_format_iso9660.c b/libarchive/archive_write_set_format_iso9660.c
-index d3f7398e..09714518 100644
+index eed3ab75..f2d163a6 100644
 --- a/libarchive/archive_write_set_format_iso9660.c
 +++ b/libarchive/archive_write_set_format_iso9660.c
 @@ -2507,7 +2507,7 @@ get_gmoffset(struct tm *tm)
