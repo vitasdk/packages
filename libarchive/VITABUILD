@@ -1,9 +1,9 @@
 pkgname=libarchive
-pkgver=3.8.11
+pkgver=3.8.12
 pkgrel=1
 url="https://www.libarchive.org/"
 source=("https://github.com/${pkgname}/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz" "libarchive.patch")
-sha256sums=('900fe9fc7237c2b04f090f3c3648de8fe597525771f5035016537ce2d667d12b' '2906ea59942e0fb7498be6f354b56cb4b93aaeca9f7b95831a2539af42a6533c')
+sha256sums=('6f7a14d9988277aa115ef9b6c83a4aaae8e0ff0aa5861ed1e743dbd81f4d7454' '7dd01f3358df85ee1f08779a93c1ff8f60d7c241273a5c50b3e4d22a7718ab11')
 depends=('bzip2' 'zlib' 'zstd')
 
 prepare() {

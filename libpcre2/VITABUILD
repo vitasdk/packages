@@ -1,9 +1,9 @@
 pkgname=libpcre2
-pkgver=10.49
+pkgver=10.50
 pkgrel=1
 url='https://www.pcre.org/'
 source=("https://github.com/PhilipHazel/pcre2/releases/download/pcre2-${pkgver}/pcre2-${pkgver}.tar.gz" "libpcre2.patch")
-sha256sums=('929f0b20e62879252a15886b06c89f1edef61a363cbd5826fb041080a5e557ae' 'SKIP')
+sha256sums=('6b82c13aec938cc8187e31d067277160ebd2262524c3ecd2dbf392511d623e4d' 'SKIP')
 
 prepare() {
   cd pcre2-$pkgver

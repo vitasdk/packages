@@ -1,18 +1,32 @@
 pkgname=sdl_gfx
-pkgver=2.0.27
+pkgver=2.0.28
 pkgrel=1
 url="https://www.ferzkopp.net/wordpress/2016/01/02/sdl_gfx-sdl2_gfx/"
-source=("https://www.ferzkopp.net/Software/SDL_gfx-2.0/SDL_gfx-${pkgver}.tar.gz")
-sha256sums=('dfb15ac5f8ce7a4952dc12d2aed9747518c5e6b335c0e31636d23f93c630f419')
+source=("https://github.com/ferzkopp/SDL_gfx/archive/refs/tags/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('7ed950ae0a5be3be1610bdecaba2fd71c8413927f10e4da267df6d75ea4b35c6')
 depends=('sdl')
 
-build() {
-  cd SDL_gfx-${pkgver}
-  ./configure --host=arm-vita-eabi --prefix=$prefix --disable-shared --enable-static --without-pic --enable-mmx=no
-  make -j$(nproc)
+prepare() {
+  sed -i "s/POSITION_INDEPENDENT_CODE ON/POSITION_INDEPENDENT_CODE OFF/" SDL_gfx-$pkgver/CMakeLists.txt
 }
 
-package () {
-  cd SDL_gfx-${pkgver}
-  make DESTDIR=$pkgdir install
+build() {
+  local cmake_options=(
+    -S SDL_gfx-$pkgver
+    -B build
+    -D CMAKE_BUILD_TYPE=Release
+    -D CMAKE_INSTALL_PREFIX=$prefix
+    -D CMAKE_TOOLCHAIN_FILE=$VITASDK/share/vita.toolchain.cmake
+    -D SDLGFX_DEMOS=OFF
+    -D SDLGFX_DOCS=OFF
+    -D SDLGFX_SHARED=OFF
+    -D SDLGFX_STATIC=ON
+    -D SDLGFX_TESTS=OFF
+  )
+  cmake "${cmake_options[@]}"
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
 }
