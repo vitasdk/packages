@@ -1,8 +1,8 @@
 pkgname=libbaremetal
-pkgver=0.0.0.r291.g419fdcb
+pkgver=0.0.0.r819.geb8bbb9
 pkgrel=1
 url="https://github.com/xerpi/vita-libbaremetal.git"
-source=("git+https://github.com/xerpi/vita-libbaremetal.git#commit=419fdcbecd271c9598a2eeb11c55198d26032a5c")
+source=("git+https://github.com/xerpi/vita-libbaremetal.git#commit=eb8bbb9686d8e2f3b5b1d7515b0920139a81436d")
 _follow=HEAD
 sha256sums=('SKIP')
 
