@@ -1,8 +1,8 @@
 pkgname=vitaGL
-pkgver=0.0.0.r1574.ga226645
+pkgver=0.0.0.r1576.g0346b5f
 pkgrel=1
 url="https://github.com/Rinnegatamante"
-source=("git+https://github.com/Rinnegatamante/vitaGL.git#commit=a226645aa83088ec6824b3e2c695c9bdf5b51217")
+source=("git+https://github.com/Rinnegatamante/vitaGL.git#commit=0346b5fb3c2dbaef4cc8ab55073a4bf8dbdd2c9c")
 _follow=HEAD
 sha256sums=('SKIP')
 depends=('libmathneon' 'vitaShaRK' 'taihen' 'SceShaccCgExt')
