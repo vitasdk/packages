@@ -1,0 +1,28 @@
+pkgname=vitagxm
+pkgver=1.5.1
+pkgrel=1
+pkgdesc="Clean-room MIT-licensed native SceGxm 3D graphics library for PlayStation Vita"
+arch=('vita')
+url="https://github.com/hypnomalice/VitaGXM"
+license=('MIT')
+options=('staticlibs')
+source=("https://github.com/hypnomalice/VitaGXM/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('b6a7ac15522912fb62ec9ed36f8679116ed39f92f4c58ca5a9388f524f87436d')
+
+build() {
+  cd "VitaGXM-${pkgver}"
+  mkdir -p build && cd build
+  cmake .. \
+    -DCMAKE_TOOLCHAIN_FILE="${VITASDK}/share/vita.toolchain.cmake" \
+    -DCMAKE_INSTALL_PREFIX="${prefix}" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DVITAGXM_ENABLE_RUNTIME_CG=OFF \
+    -DVITAGXM_BUILD_EXAMPLES=OFF
+  make -j"$(nproc)"
+}
+
+package() {
+  cd "VitaGXM-${pkgver}/build"
+  make DESTDIR="${pkgdir}" install
+  install -Dm644 ../LICENSE "${pkgdir}${prefix}/share/licenses/${pkgname}/LICENSE"
+}
