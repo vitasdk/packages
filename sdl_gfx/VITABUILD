@@ -24,7 +24,7 @@ build() {
     -D SDLGFX_TESTS=OFF
   )
   cmake "${cmake_options[@]}"
-  cmake --build build
+  cmake --build build --parallel $(nproc)
 }
 
 package() {

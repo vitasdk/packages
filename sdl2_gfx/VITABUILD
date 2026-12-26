@@ -26,7 +26,7 @@ build() {
     -D SDL2GFX_TESTS=OFF
   )
   cmake "${cmake_options[@]}"
-  cmake --build build
+  cmake --build build --parallel $(nproc)
 }
 
 package() {

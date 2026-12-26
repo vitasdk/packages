@@ -16,7 +16,7 @@ build() {
     -D ENABLE_SHARED=OFF
   )
   cmake "${cmake_options[@]}"
-  cmake --build build
+  cmake --build build --parallel $(nproc)
 }
 
 package() {
