@@ -1,12 +1,12 @@
 pkgname=vgx
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="Vita GX: a native graphics library on GXM, with 2D drawing and maths"
+pkgdesc="Vita GX: a native graphics library on GXM, with 2D drawing, maths and a Cg shader compiler"
 arch=('vita')
 url="https://github.com/Code-Grub/VitaGX"
 license=('Zlib')
 source=("https://github.com/Code-Grub/VitaGX/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('768167d3f065171d6bfa61344990c0905e99462f9ef153c2646e1ea509b91bbe')
+sha256sums=('599679e45f903d84171a2408a3ef0137b258c8932a85df584225d947355c80da')
 
 build() {
   cd VitaGX-$pkgver
