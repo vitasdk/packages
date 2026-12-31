@@ -1,17 +1,22 @@
 pkgname=libsigc++-2.0
-pkgver=2.10.0
+pkgver=2.12.2
 pkgrel=1
 url="https://libsigcplusplus.github.io/libsigcplusplus/"
-source=("https://github.com/libsigcplusplus/libsigcplusplus/releases/download/${pkgver}/libsigcplusplus-${pkgver}.tar.xz")
-sha256sums=('f843d6346260bfcb4426259e314512b99e296e8ca241d771d21ac64f28298d81')
+source=("https://github.com/libsigcplusplus/libsigcplusplus/releases/download/${pkgver}/libsigc++-${pkgver}.tar.xz")
+sha256sums=('7d4cdf1e4332ebfee8085ad960075045e7763cb291b3ccf4744d7cbf08a22b75')
 
 build() {
-  cd libsigc++-$pkgver
-  ./configure --host=arm-vita-eabi --prefix=$prefix
-  make -j$(nproc)
+  local meson_options=(
+    --buildtype release
+    --cross-file "$VITASDK/share/meson/cross/arm-vita-eabi.ini"
+    --prefix $prefix
+    -D build-examples=false
+    -D build-tests=false
+  )
+  meson setup "${meson_options[@]}" build libsigc++-$pkgver
+  meson compile -C build
 }
 
-package () {
-  cd libsigc++-$pkgver
-  make DESTDIR=$pkgdir install
+package() {
+  meson install -C build --destdir "$pkgdir"
 }
